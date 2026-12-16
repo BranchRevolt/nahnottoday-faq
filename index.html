@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NahNotToday — FAQ</title>
+<meta name="description" content="Answers to common questions about NahNotToday, the Privacy &amp; Security extension for Chrome and Firefox.">
+<link rel="canonical" href="https://nahnottoday-faq.warpcoredev.org/">
+
+<meta property="og:site_name" content="WarpCoreDev">
+<meta property="og:locale" content="en_US">
+<meta property="og:type" content="website">
+<meta property="og:title" content="NahNotToday — FAQ">
+<meta property="og:description" content="Answers to common questions about NahNotToday, the Privacy &amp; Security extension for Chrome and Firefox.">
+<meta property="og:url" content="https://nahnottoday-faq.warpcoredev.org/">
+<meta name="twitter:card" content="summary">
+
+<link rel="icon" href="https://warpcoredev.org/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="https://warpcoredev.org/apple-touch-icon.png">
+
+<link rel="preload" href="static/fonts/archivo-400800-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="static/fonts/source-serif-4-400700-opsz-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="static/css/fonts.css">
+<link rel="stylesheet" href="static/css/site.css">
+<script src="static/js/site.js" defer></script>
+<script src="static/js/faq.js" defer></script>
+</head>
+<body>
+
+<header class="mast">
+  <a class="mast-name" href="https://warpcoredev.org/">WarpCore<em>Dev</em></a>
+
+  <button class="mast-toggle" aria-controls="mast-nav" aria-expanded="false" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+
+  <nav class="mast-nav" id="mast-nav">
+    <a href="https://warpcoredev.org/projects">Projects</a>
+    <a href="https://warpcoredev.org/about">About</a>
+    <a href="https://www.youtube.com/@coffee_slurper" target="_blank" rel="noopener">YouTube</a>
+    <a href="https://github.com/BranchRevolt" target="_blank" rel="noopener">GitHub</a>
+    <a href="https://x.com/warpcoredev" target="_blank" rel="noopener">X</a>
+  </nav>
+</header>
+
+<main class="page">
+  <p class="eyebrow">NahNotToday</p>
+  <h1>FAQ</h1>
+
+  <section class="faq">
+    <details class="fq" id="setup">
+      <summary>I installed it. Why is most of my data still real?</summary>
+      <div class="fq-a">
+        <p>Right after installation only Canvas, WebGL, WebGPU, and AudioContext are protected. Everything else waits for you to choose who you want to look like.</p>
+        <p>Open the popup, go to the Defense tab, pick a profile, and press Generate. It is applied at once. Pages that were already open may need a reload.</p>
+        <p><b>Firefox only:</b> the browser does not give the extension access to websites by itself, and without it nothing is spoofed. If you see a notice about this in the Defense tab, press Grant access.</p>
+      </div>
+    </details>
+
+    <details class="fq" id="profile">
+      <summary>How do I choose settings that do not contradict each other?</summary>
+      <div class="fq-a">
+        <p>Use Generate. It picks a browser, system, screen resolution, language, and time zone that belong together. Values picked by hand are easy to get wrong: each looks fine alone, and the combination gives you away.</p>
+        <ul>
+        <li><b>Stay with your own browser engine.</b> In Chrome, Edge, Brave, Vivaldi, or Opera choose a Chromium profile. In Firefox choose a Firefox profile.</li>
+        <li><b>Your real operating system is the safest choice.</b> Another system works, but it gives a site more to check.</li>
+        <li><b>Match your IP address.</b> Generate picks a random region. If you use a VPN, open "Choose values manually", set the language and time zone of the VPN country, and press Apply. Without a VPN, use your own.</li>
+        <li><b>Do not enter an old User-Agent.</b> A browser several years out of date on top of a current engine stands out.</li>
+        </ul>
+        <p>Profiles marked "basic mode" name a browser with a different engine. The name changes, but the engine underneath stays the same, and a site can notice that.</p>
+      </div>
+    </details>
+
+    <details class="fq" id="broken-site">
+      <summary>A site looks wrong or stopped working. Why, and what do I do?</summary>
+      <div class="fq-a">
+        <p>Sites use the same values for fingerprinting and for ordinary work. When a value changes, the part of the site that relies on it changes too:</p>
+        <ul>
+        <li><b>Screen resolution.</b> A site's scripts lay the page out for the screen you selected, while your real window has another size. Menus, pop-ups, maps, and players can end up too large, too small, or out of place.</li>
+        <li><b>User-Agent.</b> The site may send code written for the browser you named, not for the one you run. Some sites also treat a changed browser as a new device and ask you to sign in again.</li>
+        <li><b>Language and time zone.</b> The site may switch language, and dates, calendars, and booking times follow the time zone you selected.</li>
+        <li><b>Fonts.</b> Fonts that do not belong to the selected system are hidden, so text can look different, and online editors may not find a font you have installed.</li>
+        <li><b>Canvas.</b> Images that a site reads back from a canvas are changed slightly. That can matter in online image editors.</li>
+        <li><b>Blocking.</b> Blocking ads, third-party cookies, or WebRTC can break sign-in through another service, embedded widgets, video calls, or sites that refuse to work with an ad blocker.</li>
+        </ul>
+        <p>What to do:</p>
+        <ol>
+        <li>Add the site to the Whitelist tab. Spoofing is turned off there and stays on everywhere else.</li>
+        <li>Clear the cookies and cache of that site, then reload the page. The site may still remember the old values.</li>
+        <li>If it is still broken, turn off the blocking switches in the Defense tab one at a time. Ad, third-party cookie, and WebRTC blocking keep working on whitelisted sites.</li>
+        </ol>
+        <p>If nothing helps, <a href="#report">report it</a>.</p>
+      </div>
+    </details>
+
+    <details class="fq" id="youtube">
+      <summary>Why does YouTube stop playing?</summary>
+      <div class="fq-a">
+        <p>Your User-Agent names a browser with a different engine, for example a Firefox profile in Chrome or a Chrome profile in Firefox. YouTube compares the name with how the browser really connects, and after a short while it stops sending the video. An extension cannot change how the browser connects.</p>
+        <p>Choose a profile with your own engine: Chromium in Chromium browsers, Firefox in Firefox. Playback was stable with those in our tests, even with another system selected. If you need the other engine elsewhere, add youtube.com to the whitelist.</p>
+      </div>
+    </details>
+
+    <details class="fq" id="cloudflare">
+      <summary>Why does a Cloudflare check keep repeating?</summary>
+      <div class="fq-a">
+        <p>In its strictest mode, Cloudflare rejects a changed User-Agent, even one that is very close to the real one. Solving the check again does not help, because the answer stays the same. Most ordinary captchas are not affected.</p>
+        <p>Add the site that shows the check to the whitelist, clear its cookies, and reload the page. You can also turn off User-Agent spoofing while you use it. We cannot promise a fix: the decision is made on Cloudflare's side.</p>
+      </div>
+    </details>
+
+    <details class="fq" id="per-site">
+      <summary>Can I turn off just one setting for one site?</summary>
+      <div class="fq-a">
+        <p>No. The whitelist turns off all spoofing for a site, and that is deliberate.</p>
+        <p>The values depend on each other. The User-Agent decides which system, graphics card, fonts, and voices a site sees. The language is tied to fonts, voices, and regional formats. Make one of them real and it contradicts the rest, which is easier to notice than no spoofing at all.</p>
+        <p>You can turn a setting off for all sites in the Defense tab.</p>
+      </div>
+    </details>
+
+    <details class="fq" id="data">
+      <summary>Do you collect my data?</summary>
+      <div class="fq-a">
+        <p>No. The extension has no server, no analytics, and no account, and it sends nothing to us or to anyone else.</p>
+        <p>Your settings and whitelist are stored in your browser. The Information tab shows what the current site tried to read. That list also stays on your computer and is erased when you close the browser.</p>
+      </div>
+    </details>
+
+    <details class="fq" id="permissions">
+      <summary>Why does it need access to all websites?</summary>
+      <div class="fq-a">
+        <p>Any site can try to fingerprint you, and the values have to be replaced before the page reads them. That takes access to the page itself. Browsers have one broad warning for this kind of access, and it sounds the same no matter what an extension does with it.</p>
+        <ul>
+        <li><b>Access to websites and scripts:</b> replace the values that pages read.</li>
+        <li><b>Network requests:</b> change the User-Agent and language headers, and block ads and trackers.</li>
+        <li><b>Page navigation:</b> know when a tab opens a new page, to apply the whitelist and start a new list in the Information tab.</li>
+        <li><b>Privacy settings:</b> block third-party cookies and limit WebRTC. These are browser settings, changed only when you turn those switches on.</li>
+        <li><b>Storage:</b> keep your settings and whitelist.</li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="fq" id="ip">
+      <summary>Does it hide my IP address?</summary>
+      <div class="fq-a">
+        <p>No. Every site you open sees the address you connect from, and only a VPN, a proxy, or Tor can change that.</p>
+        <p>The Block WebRTC switch covers a related problem: WebRTC can reveal your real address even when you use a VPN. Turn it on if you use one, and turn it off if video calls stop working.</p>
+      </div>
+    </details>
+
+    <details class="fq" id="checkers">
+      <summary>Why does a checker say my fingerprint is unique?</summary>
+      <div class="fq-a">
+        <p>Because it is supposed to be. The noise added to Canvas, WebGL, and audio gives you a fingerprint that nobody else has. What matters is whether it can be used to follow you. Yours is different on every site and changes when you restart the browser.</p>
+        <p>To see it, open the same checker before and after a full browser restart and compare the Canvas values.</p>
+        <p>Some checkers can also tell that values were changed. No extension can promise to be invisible: it works inside the browser and cannot replace its engine.</p>
+      </div>
+    </details>
+
+    <details class="fq" id="mobile">
+      <summary>Why are there no mobile profiles?</summary>
+      <div class="fq-a">
+        <p>A phone differs from a computer in much more than its name: touch input, screen, sensors, graphics. A phone User-Agent on a desktop browser is an obvious contradiction, so mobile strings are not accepted.</p>
+      </div>
+    </details>
+
+    <details class="fq" id="report">
+      <summary>How do I report a problem?</summary>
+      <div class="fq-a">
+        <p>First add the site to the whitelist, clear its cookies, and reload. Then write to <a href="mailto:warpcoredev@warpcoredev.org?subject=NahNotToday%20Bug%20Report">warpcoredev@warpcoredev.org</a> or on <a href="https://discord.gg/EaJf68RAj5" target="_blank" rel="noopener">Discord</a> and include:</p>
+        <ul>
+        <li>your browser, its version, and your operating system;</li>
+        <li>the extension version, shown in the popup;</li>
+        <li>the address of the page;</li>
+        <li>the profile and the switches you use;</li>
+        <li>what you did, what you expected, and what happened;</li>
+        <li>whether the whitelist helped.</li>
+        </ul>
+        <p>With this we can repeat the problem. "Does not work" tells us only that you are upset.</p>
+      </div>
+    </details>
+  </section>
+</main>
+
+<footer class="foot">
+  <span>&copy; 2026 WarpCoreDev</span>
+  <a href="https://donation.streamiverse.io/warpcoredev" target="_blank" rel="noopener">Support the studio</a>
+  <a href="mailto:warpcoredev@warpcoredev.org">warpcoredev@warpcoredev.org</a>
+</footer>
+
+</body>
+</html>
