@@ -173,7 +173,7 @@ h1{
   .foot{justify-content:flex-start;}
 }
 
-@media (max-width:700px){
+@media (max-width:920px){
   .js .mast-toggle{display:flex;}
 
   .js .mast-nav{
@@ -191,7 +191,9 @@ h1{
     padding:9px 12px;
     font-size:.78rem;
   }
+}
 
+@media (max-width:700px){
   .foot{
     flex-direction:column;
     align-items:flex-start;
