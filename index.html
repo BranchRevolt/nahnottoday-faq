@@ -85,6 +85,18 @@
       </div>
     </details>
 
+    <details class="fq" id="restored-tabs">
+      <summary>Is it safe to restore my previous tabs when the browser starts?</summary>
+      <div class="fq-a">
+        <p>Not for sites you spoof. Chrome and other Chromium browsers can open a restored tab before the extension has started. That page then gets your real data: User-Agent, time zone, language, screen resolution, and the rest. Reloading the page brings the spoofed values back, but the site has already seen the real ones. An extension cannot make the browser wait for it.</p>
+        <p>What to do:</p>
+        <ul>
+        <li><b>Start with an empty tab.</b> In Chrome, open Settings, go to On startup, and select "Open the New Tab page". A home page or a fixed set of pages that opens at startup carries the same risk.</li>
+        <li><b>Close the sites you spoof before you quit the browser.</b> Open them again by hand once it is running.</li>
+        </ul>
+      </div>
+    </details>
+
     <details class="fq" id="broken-site">
       <summary>A site looks wrong or stopped working. Why, and what do I do?</summary>
       <div class="fq-a">
